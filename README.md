@@ -70,4 +70,23 @@ Use authorised inputs and versioned knowledge. Basic regex redaction is illustra
 - workflow.json: credential-free n8n export.
 - workflow-claude-optional.json: optional, credential-required model integration.
 
-The prototype was developed with AI assistance, and uses no confidential employer code, employee information, real customer data or secrets. The local source package includes reusable engine, build script and automated tests.
+- [engine.js](engine.js): reusable routing, sanitisation, draft, evaluation and capacity logic.
+- [ui-template.html](ui-template.html): browser interface template.
+- [build.js](build.js): reproducible generator for the demo and two workflow exports.
+- [test.js](test.js): policy, workflow structure, exported Code node logic, model response guard and scenario tests.
+- [test-ui.js](test-ui.js): simulated DOM interaction tests.
+- [test-browser.js](test-browser.js): optional real-browser checks (requires Playwright and Chromium).
+
+## Build and test locally
+
+Requires Node.js 18+ for the development commands. The generated `index.html` can be opened in a browser without installation.
+
+```bash
+node build.js
+node test.js
+node test-ui.js
+```
+
+The local automated policy and DOM tests pass. The live GitHub Pages demo has also been manually checked for escalation acknowledgement, workflow navigation, scenario results and evaluation. For the optional browser test, install Playwright separately and supply an existing Chromium executable via `CHROMIUM_PATH` if it is not at `/usr/bin/chromium`. The full automated Chromium test has not been run here. Actual n8n execution and live Claude integration remain unverified.
+
+The prototype was developed with AI assistance, and uses no confidential employer code, employee information, real customer data or secrets.
