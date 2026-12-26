@@ -104,3 +104,7 @@ node test-ui.js
 The local automated policy and DOM tests pass. The live GitHub Pages demo has also been manually checked for escalation acknowledgement, workflow navigation, scenario results and evaluation. For the optional browser test, install Playwright separately and supply an existing Chromium executable via `CHROMIUM_PATH` if it is not at `/usr/bin/chromium`. The full automated Chromium test has not been run here. Actual n8n execution and live Claude integration remain unverified.
 
 The prototype was developed with AI assistance, and uses no confidential employer code, employee information, real customer data or secrets.
+
+## Visual assets
+
+Project-specific vector artwork, SVG navigation icons, favicons and social preview graphics are maintained in the central [portfolio assets directory](https://github.com/liamwjeyre/liamwjeyre.github.io/tree/main/assets). The published project uses the sibling <code>../assets/</code> path on GitHub Pages; for a fully offline visual preview, place that directory alongside the cloned project folder (the application logic remains independent of the artwork).
