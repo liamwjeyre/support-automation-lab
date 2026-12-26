@@ -59,10 +59,10 @@ Do this only after stage 2 passes. Any API usage may incur charges; review [Clau
 
 Keep the recording under 90 seconds; show the actual version/runtime:
 
-- 0–15 sec — name the business problem: consistent triage and faster support preparation while keeping specialist judgement.
-- 15–40 sec — run the no-credentials n8n workflow; show 12 fictional inputs, the three review routes and the acceptance report.
-- 40–65 sec — if the optional Claude run succeeded, show the model candidate, source reference, reviewer gate and zero delivery. If it did not, say it is configured but unverified; do not imply a live model response.
-- 65–90 sec — explain the pilot measures (preparation time, review quality, exception rate and adoption) and the evidence needed before any scaled rollout.
+- 0 to 15 sec: name the business problem: consistent triage and faster support preparation while keeping specialist judgement.
+- 15 to 40 sec: run the no-credentials n8n workflow; show 12 fictional inputs, the three review routes and the acceptance report.
+- 40 to 65 sec: if the optional Claude run succeeded, show the model candidate, source reference, reviewer gate and zero delivery. If it did not, say it is configured but unverified; do not imply a live model response.
+- 65 to 90 sec: explain the pilot measures (preparation time, review quality, exception rate and adoption) and the evidence needed before any scaled rollout.
 
 Record the date, n8n version, the workflow file/commit, the acceptance counts, observed outcome, and whether the model run really happened. Keep an unredacted execution log privately. Only publish a scrubbed result or video showing fictional data. Hide API keys, access tokens, account email, instance hostnames that are not public, billing data and any personal information. Do not claim real business cost savings from these tests.
 

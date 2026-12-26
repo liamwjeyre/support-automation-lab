@@ -10,19 +10,17 @@ Liam Worthington-Eyre | Independent, AI-assisted portfolio prototype
 
 [Step-by-step live pilot guide](LIVE_PILOT.md) · [No-credential n8n acceptance workflow](workflow-acceptance.json) · [Branching workflow](workflow.json) · [Optional Claude workflow](workflow-claude-optional.json). The acceptance workflow emits the actual counts and internal-guidance leakage check when executed inside an n8n instance. Run `node acceptance-test.js` after building to exercise its Code nodes in a local fixture shim. A genuine n8n runtime execution is still pending.
 
-## Personal project case study
+## Why I built this
 
-[Read the full case study](https://liamwjeyre.github.io/support-automation-lab/case-study.html) · [Open the interactive prototype](https://liamwjeyre.github.io/support-automation-lab/)
+I wanted to see how much of a support ticket can be prepared before a specialist needs to make a decision. At Shopify I built tools for ticket SWOT analysis and personal queues, so this is a problem I recognise from day-to-day support work.
 
-**Automate repetitive preparation, not specialist accountability.**
+In the demo, clear routing rules handle the routine triage. Security issues and urgent incidents never get a draft. If the knowledge is unclear, the tool asks for clarification. For routine cases the reviewer sees a suggested reply alongside its source, with internal guidance kept separate. Nobody presses a button that sends a real customer message.
 
-- **Business problem:** Enterprise specialists spend time establishing context, selecting the right knowledge and preparing a response or routing decision. Removing every human check might create speed at the expense of accuracy, security and appropriate escalation.
-- **Experience informing the design:** As an enterprise support manager at Shopify, I developed tools for ticket SWOT analysis and personal queue handling, alongside other AI-enabled internal solutions. My experience leading specialists gives me a practical view of how preparation, routing, coaching and judgment fit together. I do not present that this portfolio workflow is a production customer-facing agent.
-- **Solution decision:** The prototype separates classification, grounding, draft preparation and human review. Instead of making a live model the decision-maker, I chose deterministic policy gates first: urgent or security-sensitive issues are held for specialist escalation and unsupported cases are clarified. An importable n8n reference workflow illustrates orchestration; the optional Claude integration is isolated and requires explicit configuration.
-- **Enterprise implementation proposal:** Select a low-risk request category, agree approved knowledge and exclusions, and collect a representative baseline. Run the automation in shadow mode with no customer sends; have specialists compare suggested routes and drafts with their normal decisions. Pilot assisted preparation only after agreed quality, escalation and privacy checks; monitor exceptions and maintain a rollback path before any expansion.
-- **Success measures:** Preparation effort, Routing and accuracy, Customer experience, Net operational value.
+I would start with a small ticket category and compare preparation time, routing decisions, review quality and customer outcomes with the existing process.
 
-**Prototype evidence (not production results):** The synthetic test set contains 12 requests: 7 grounded draft-review routes, 4 urgent escalations and 1 clarification, with 0 customer sends. All matched their constructed expected route. These are fixture results, not measured production accuracy. Local workflow logic is tested; live n8n execution and live Claude generation remain unverified.
+**What the tests show:** 12 fictional tickets, seven review drafts, four escalations, one clarification and zero sends. The local Code-node tests pass; actual n8n execution and a live Claude call are still pending.
+
+[Read the case study](https://liamwjeyre.github.io/support-automation-lab/case-study.html) · [Try the demo](https://liamwjeyre.github.io/support-automation-lab/)
 
 ## Business objective
 
@@ -111,7 +109,7 @@ The prototype was developed with AI assistance, and uses no confidential employe
 
 ## Visual assets
 
-Project-specific vector artwork, SVG navigation icons, favicons and social preview graphics are maintained in the central [portfolio assets directory](https://github.com/liamwjeyre/liamwjeyre.github.io/tree/main/assets). The published project uses the sibling <code>../assets/</code> path on GitHub Pages; for a fully offline visual preview, place that directory alongside the cloned project folder (the application logic remains independent of the artwork).
+The artwork, icons and sharing images live in the [portfolio assets folder](https://github.com/liamwjeyre/liamwjeyre.github.io/tree/main/assets). For a local preview with the original styling, put that folder alongside this project so the relative `../assets/` paths work. The app logic does not need the artwork.
 
 ### Customer-facing copy
 
