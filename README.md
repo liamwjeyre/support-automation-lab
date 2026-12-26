@@ -6,6 +6,20 @@ Liam Worthington-Eyre | Independent, AI-assisted portfolio prototype
 
 [Explore the interactive demonstration](https://liamwjeyre.github.io/support-automation-lab/)
 
+## Personal project case study
+
+[Read the full case study](https://liamwjeyre.github.io/support-automation-lab/case-study.html) · [Open the interactive prototype](https://liamwjeyre.github.io/support-automation-lab/)
+
+**Automate repetitive preparation, not specialist accountability.**
+
+- **Business problem:** Enterprise specialists spend time establishing context, selecting the right knowledge and preparing a response or routing decision. Removing every human check might create speed at the expense of accuracy, security and appropriate escalation.
+- **Experience informing the design:** As an enterprise support manager at Shopify, I developed tools for ticket SWOT analysis and personal queue handling, alongside other AI-enabled internal solutions. My experience leading specialists gives me a practical view of how preparation, routing, coaching and judgment fit together. I have not claimed that this portfolio workflow is a production customer-facing agent.
+- **Solution decision:** The prototype separates classification, grounding, draft preparation and human review. Instead of making a live model the decision-maker, I chose deterministic policy gates first: urgent or security-sensitive issues are held for specialist escalation and unsupported cases are clarified. An importable n8n reference workflow illustrates orchestration; the optional Claude integration is isolated and requires explicit configuration.
+- **Enterprise implementation proposal:** Select a low-risk request category, agree approved knowledge and exclusions, and collect a representative baseline. Run the automation in shadow mode with no customer sends; have specialists compare suggested routes and drafts with their normal decisions. Pilot assisted preparation only after agreed quality, escalation and privacy checks; monitor exceptions and maintain a rollback path before any expansion.
+- **Success measures:** Preparation effort, Routing and accuracy, Customer experience, Net operational value.
+
+**Prototype evidence (not production results):** The synthetic test set contains 12 requests: 7 grounded draft-review routes, 4 urgent escalations and 1 clarification, with 0 customer sends. All matched their constructed expected route. These are fixture results, not measured production accuracy. Local workflow logic is tested; live n8n execution and live Claude generation remain unverified.
+
 ## Business objective
 
 Reduce repetitive support preparation while retaining specialist accountability. This fictional pilot classifies incoming requests, checks policy gates, retrieves approved knowledge, prepares grounded response templates and routes each item to human review. Critical incidents, security signals and suspicious instructions are escalated without drafting. Unsupported requests receive a clarification draft. No customer message is ever sent.
