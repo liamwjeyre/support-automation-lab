@@ -6,6 +6,10 @@ Liam Worthington-Eyre | Independent, AI-assisted portfolio prototype
 
 [Explore the interactive demonstration](https://liamwjeyre.github.io/support-automation-lab/)
 
+## Run the workflow yourself
+
+[Step-by-step live pilot guide](LIVE_PILOT.md) · [No-credential n8n acceptance workflow](workflow-acceptance.json) · [Branching workflow](workflow.json) · [Optional Claude workflow](workflow-claude-optional.json). The acceptance workflow emits the actual counts and internal-guidance leakage check when executed inside an n8n instance. Run `node acceptance-test.js` after building to exercise its Code nodes in a local fixture shim. A genuine n8n runtime execution is still pending.
+
 ## Personal project case study
 
 [Read the full case study](https://liamwjeyre.github.io/support-automation-lab/case-study.html) · [Open the interactive prototype](https://liamwjeyre.github.io/support-automation-lab/)

@@ -1,4 +1,8 @@
-const fs=require('node:fs');const path=require('node:path');const e=require('./engine.js');const base=__dirname;const engine=fs.readFileSync(path.join(base,'engine.js'),'utf8').replace(/if\(typeof module!==[\s\S]*$/,'');
+const fs=require('node:fs');
+const path=require('node:path');
+const e=require('./engine.js');
+const base=__dirname;
+const engine=fs.readFileSync(path.join(base,'engine.js'),'utf8').replace(/if\(typeof module!==[\s\S]*$/,'');
 const make=(id,name,type,typeVersion,parameters,position)=>({id,name,type,typeVersion,position,parameters});
 const code=(id,name,jsCode,position)=>make(id,name,'n8n-nodes-base.code',2,{mode:'runOnceForAllItems',jsCode},position);
 const conn=(node,index=0)=>({node,type:'main',index});
@@ -22,4 +26,8 @@ const optionalNodes=[
 ];
 const optional={name:'Support Automation Lab - optional Claude draft (configuration required)',nodes:optionalNodes,connections:{'Run optional model pilot':{main:[[conn('Prepare synthetic model request')]]},'Prepare synthetic model request':{main:[[conn('Claude Messages API (configure credential)')]]},'Claude Messages API (configure credential)':{main:[[conn('Validate and hold for specialist')]]}},active:false,settings:{executionOrder:'v1'},pinData:{},tags:[]};
 fs.writeFileSync(path.join(base,'workflow-claude-optional.json'),JSON.stringify(optional,null,2)+'\n');
-const ui=fs.readFileSync(path.join(base,'ui-template.html'),'utf8');fs.writeFileSync(path.join(base,'index.html'),ui.replace('/* ENGINE */',engine).replace('/* WORKFLOW_JSON */',JSON.stringify(workflow).replace(/</g,'\\u003c')).replace('/* OPTIONAL_JSON */',JSON.stringify(optional).replace(/</g,'\\u003c')));
+const ui=fs.readFileSync(path.join(base,'ui-template.html'),'utf8');
+fs.writeFileSync(path.join(base,'index.html'),ui.replace('/* ENGINE */',engine).replace('/* WORKFLOW_JSON */',JSON.stringify(workflow).replace(/</g,'\\u003c')).replace('/* OPTIONAL_JSON */',JSON.stringify(optional).replace(/</g,'\\u003c')));
+
+// Generate the independently inspectable no-credential acceptance workflow.
+require('./acceptance-build.js');
