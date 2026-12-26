@@ -13,7 +13,7 @@ Liam Worthington-Eyre | Independent, AI-assisted portfolio prototype
 **Automate repetitive preparation, not specialist accountability.**
 
 - **Business problem:** Enterprise specialists spend time establishing context, selecting the right knowledge and preparing a response or routing decision. Removing every human check might create speed at the expense of accuracy, security and appropriate escalation.
-- **Experience informing the design:** As an enterprise support manager at Shopify, I developed tools for ticket SWOT analysis and personal queue handling, alongside other AI-enabled internal solutions. My experience leading specialists gives me a practical view of how preparation, routing, coaching and judgment fit together. I have not claimed that this portfolio workflow is a production customer-facing agent.
+- **Experience informing the design:** As an enterprise support manager at Shopify, I developed tools for ticket SWOT analysis and personal queue handling, alongside other AI-enabled internal solutions. My experience leading specialists gives me a practical view of how preparation, routing, coaching and judgment fit together. I do not present that this portfolio workflow is a production customer-facing agent.
 - **Solution decision:** The prototype separates classification, grounding, draft preparation and human review. Instead of making a live model the decision-maker, I chose deterministic policy gates first: urgent or security-sensitive issues are held for specialist escalation and unsupported cases are clarified. An importable n8n reference workflow illustrates orchestration; the optional Claude integration is isolated and requires explicit configuration.
 - **Enterprise implementation proposal:** Select a low-risk request category, agree approved knowledge and exclusions, and collect a representative baseline. Run the automation in shadow mode with no customer sends; have specialists compare suggested routes and drafts with their normal decisions. Pilot assisted preparation only after agreed quality, escalation and privacy checks; monitor exceptions and maintain a rollback path before any expansion.
 - **Success measures:** Preparation effort, Routing and accuracy, Customer experience, Net operational value.
@@ -108,3 +108,7 @@ The prototype was developed with AI assistance, and uses no confidential employe
 ## Visual assets
 
 Project-specific vector artwork, SVG navigation icons, favicons and social preview graphics are maintained in the central [portfolio assets directory](https://github.com/liamwjeyre/liamwjeyre.github.io/tree/main/assets). The published project uses the sibling <code>../assets/</code> path on GitHub Pages; for a fully offline visual preview, place that directory alongside the cloned project folder (the application logic remains independent of the artwork).
+
+### Customer-facing copy
+
+Internal policy guidance is kept separate from customer-facing templates. Tests verify all seven review-route drafts and reject obvious leaked instructions in model candidates. All responses remain held for specialist review; this is not a live n8n or Claude deployment.

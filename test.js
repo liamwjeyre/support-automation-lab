@@ -10,3 +10,17 @@ const find=(name,flow=wf)=>flow.nodes.find(n=>n.name===name);const validateGraph
 const fixture=runCode(find('Load 12 fictional tickets'),[]);const classified=runCode(find('Sanitise and classify'),fixture);assert.deepEqual(classified.map(i=>i.json),rows);const urgent=runCode(find('Escalation queue (no send)'),classified.filter(i=>i.json.route==='escalation'));const drafts=runCode(find('Grounded draft + LLM prompt'),classified.filter(i=>i.json.route==='review'));const clarify=runCode(find('Clarification queue (no send)'),classified.filter(i=>i.json.route==='clarification'));assert.deepEqual([drafts.length,urgent.length,clarify.length],[7,4,1]);for(const x of [...urgent,...drafts,...clarify])assert.equal(x.json.customerDelivery,false);assert.ok(drafts.every(x=>x.json.optionalModelRequest?.input.source_id===x.json.source));assert.ok(urgent.every(x=>x.json.draft===null));
 assert.throws(()=>runCode(find('Prepare synthetic model request',opt),[]),/Configure an approved model ID/);let response={content:[{type:'text',text:JSON.stringify({draft:'Check the billing period.',source_id:'KB-101',needs_review:false})}]};const result=runCode(find('Validate and hold for specialist',opt),[{json:response}],{$:()=>({first:()=>({json:{row:r}})})});assert.equal(result[0].json.draftMode,'model_candidate');assert.equal(result[0].json.customerDelivery,false);const fallback=runCode(find('Validate and hold for specialist',opt),[{json:{content:[{type:'text',text:'not JSON'}]}}],{$:()=>({first:()=>({json:{row:r}})})});assert.equal(fallback[0].json.draftMode,'template_fallback');
 console.log('PASS: 12 fixture routes and topics; redaction, policy, model candidate checks, scenario calculations; both graph schemas; exported Code node logic and branch outputs; optional model configuration fails closed; 0 sends.');
+
+// Regression: internal policy evidence must not appear in customer-facing copy.
+for (const row of rows.filter(x => x.route === 'review')) {
+  const entry = e.KB.find(x => x.id === row.source);
+  assert.equal(row.draft, entry.customerReply);
+  assert.equal(row.evidence, entry.guidance);
+  assert.ok(!row.draft.includes(row.evidence));
+  assert.doesNotMatch(row.draft, /do not promise|avoid promising|before any response is issued|escalate to|internal policy/i);
+}
+for (const draft of ['Do not promise a refund.', 'Avoid promising a delivery date.', 'Escalate to Billing Operations.']) {
+  assert.equal(e.validateCandidate(r,{draft,source_id:r.source,needs_review:false}).accepted,false);
+}
+assert.match(e.modelInstructions(r).system,/Never quote operational instructions/);
+console.log('PASS: all seven customer drafts separate internal guidance; policy-leaking model candidates rejected.');
